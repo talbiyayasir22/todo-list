@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated To-Do List</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #f6d365, #fda085);
+        display: flex;
+        justify-content: center;
+        padding: 50px;
+    }
+    .todo-container {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        width: 350px;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+        animation: fadeIn 0.5s ease-in;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    h2 { 
+        text-align: center; 
+        margin-bottom: 20px; 
+    }
+    input {
+        width: 65%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    button {
+        padding: 8px 12px;
+        background: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    button:hover {
+        background: #218838;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 15px;
+    }
+    li {
+        padding: 8px;
+        background: #f1f1f1;
+        margin-top: 5px;
+        border-radius: 5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        animation: slideIn 0.4s ease-out;
+    }
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateX(-20px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    li.completed {
+        text-decoration: line-through;
+        color: gray;
+        background: #d4edda;
+    }
+    .btns {
+        display: flex;
+        gap: 5px;
+    }
+    .edit {
+        background: #ffc107;
+    }
+    .edit:hover {
+        background: #e0a800;
+    }
+    .delete {
+        background: #dc3545;
+    }
+    .delete:hover {
+        background: #c82333;
+    }
+</style>
+</head>
+<body>
+
+<div class="todo-container">
+    <h2>📝 Animated To-Do List</h2>
+    <input type="text" id="taskInput" placeholder="Add a task...">
+    <button onclick="addTask()">Add</button>
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+function addTask() {
+    const input = document.getElementById("taskInput");
+    const taskText = input.value.trim();
+    if (taskText === "") return;
+
+    const li = document.createElement("li");
+    const span = document.createElement("span");
+    span.textContent = taskText;
+
+    // Toggle complete
+    span.onclick = () => li.classList.toggle("completed");
+
+    // Buttons container
+    const btnContainer = document.createElement("div");
+    btnContainer.classList.add("btns");
+
+    // Edit button
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "✏️";
+    editBtn.classList.add("edit");
+    editBtn.onclick = () => {
+        const newTask = prompt("Edit task:", span.textContent);
+        if (newTask !== null && newTask.trim() !== "") {
+            span.textContent = newTask.trim();
+        }
+    };
+
+    // Delete button
+    const delBtn = document.createElement("button");
+    delBtn.textContent = "🗑️";
+    delBtn.classList.add("delete");
+    delBtn.onclick = () => {
+        li.style.animation = "slideOut 0.4s forwards";
+        setTimeout(() => li.remove(), 400);
+    };
+
+    // Slide out animation
+    const style = document.createElement('style');
+    style.textContent = `
+    @keyframes slideOut {
+        from { opacity: 1; transform: translateX(0); }
+        to { opacity: 0; transform: translateX(20px); }
+    }`;
+    document.head.appendChild(style);
+
+    btnContainer.appendChild(editBtn);
+    btnContainer.appendChild(delBtn);
+
+    li.appendChild(span);
+    li.appendChild(btnContainer);
+    document.getElementById("taskList").appendChild(li);
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
